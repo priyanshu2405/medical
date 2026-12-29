@@ -17,7 +17,7 @@ Route::get('/', function () {
     $store = [
         'name'         => 'Shri Demo Medical Store',          // REPLACE
         'tagline'      => 'Licensed retail pharmacy',         // REPLACE
-        'website'      => 'https://www.example.com',          // REPLACE (used for QR code)
+        'website'      => 'https://medical-six-beta.vercel.app', // REPLACE (used for QR code)
 
         // Hero & store summary
         'hero_title'   => 'Genuine medicines, transparent prices, and a pharmacist you can speak with.',
