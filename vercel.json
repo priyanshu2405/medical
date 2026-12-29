@@ -26,6 +26,10 @@
       "dest": "/public/robots.txt"
     },
     {
+      "src": "/weekly-stock-report.csv",
+      "dest": "/public/weekly-stock-report.csv"
+    },
+    {
       "src": "/(.*)",
       "dest": "/api/index.php"
     }
