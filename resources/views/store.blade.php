@@ -1271,9 +1271,12 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2>Medicine stock and prices</h2>
-            <p>Last updated on {{ $updated_on }}. Prices are in Indian rupees (₹) per pack inclusive of applicable taxes.</p>
+            <h2>Available medicine stock list</h2>
+            <p>Last updated on <strong>{{ $updated_on }}</strong> ({{ $update_schedule }}). Prices are in Indian rupees (₹) per pack inclusive of applicable taxes.</p>
           </div>
+          @if(!empty($stock_report_url))
+            <a class="btn btn-secondary btn-sm" href="{{ $stock_report_url }}" target="_blank" rel="noopener">Download stock report (PDF / Excel)</a>
+          @endif
         </div>
 
         <div class="catalog-controls">
@@ -1301,27 +1304,27 @@
             <table id="stockTable">
               <thead>
                 <tr>
+                  <th>S. No.</th>
                   <th>Brand name</th>
-                  <th>Generic composition</th>
-                  <th>Category</th>
-                  @if($hospital)<th>Manufacturer</th>@endif
-                  <th>Pack</th>
+                  <th>Generic / salt name</th>
+                  <th>Manufacturer</th>
+                  <th>Dosage form / pack size</th>
                   <th>MRP (₹)</th>
                   @if($hospital)<th>PTR (₹)</th><th>PTC (₹)</th>@endif
-                  <th>Availability</th>
+                  <th>Availability status</th>
                 </tr>
               </thead>
               <tbody>
-                @foreach($medicines as $med)
+                @foreach($medicines as $idx => $med)
                   @php
                     [$brand, $generic, $maker, $pack, $mrp, $ptr, $ptc, $available] = $med;
                     $category = $med[8] ?? 'General';
                   @endphp
                   <tr data-category="{{ $category }}" data-stock="{{ $available ? 'in' : 'out' }}">
+                    <td class="price-cell">{{ $idx + 1 }}</td>
                     <td class="med-brand">{{ $brand }}</td>
                     <td class="med-generic">{{ $generic }}</td>
-                    <td>{{ $category }}</td>
-                    @if($hospital)<td>{{ $maker }}</td>@endif
+                    <td>{{ $maker }}</td>
                     <td>{{ $pack }}</td>
                     <td class="price-cell">{{ number_format($mrp, 2) }}</td>
                     @if($hospital)
@@ -1331,7 +1334,7 @@
                     <td>
                       <span class="status-pill {{ $available ? 'status-in' : 'status-out' }}">
                         <span class="status-dot" aria-hidden="true"></span>
-                        {{ $available ? 'In stock' : 'Out of stock' }}
+                        {{ $available ? 'In Stock' : 'Out of Stock' }}
                       </span>
                     </td>
                   </tr>
@@ -1355,16 +1358,22 @@
     <section class="section section-soft" id="licence">
       <div class="wrap credentials-grid">
         <div class="certificate-frame">
-          <h2>Drug licence details</h2>
-          <p class="sub">Displayed publicly for patient verification at our licensed premises.</p>
+          <h2>Store &amp; license information</h2>
+          <p class="sub">Publicly viewable with no login required, matching our Form 20 &amp; Form 21 licenses.</p>
           <dl class="dl-grid">
-            <dt>Firm name</dt>
+            <dt>Store / firm name</dt>
             <dd>{{ $name }}</dd>
-            <dt>Licence holder</dt>
+            <dt>Proprietor / partner name(s)</dt>
             <dd>{{ $holder }}</dd>
+            <dt>Licensed premises address</dt>
+            <dd>{{ $address }}</dd>
+            <dt>Contact number</dt>
+            <dd>{{ $phone }}</dd>
             @foreach($licences as $l)
-              <dt>{{ $l['type'] }}</dt>
-              <dd>{{ $l['number'] }} (valid till {{ $l['valid_till'] }})</dd>
+              @if(!empty($l['number']))
+                <dt>{{ $l['type'] }}</dt>
+                <dd>{{ $l['number'] }}@if(!empty($l['valid_till'])) | Valid up to: {{ $l['valid_till'] }}@endif</dd>
+              @endif
             @endforeach
             @if($gstin)
               <dt>GSTIN</dt>
@@ -1374,11 +1383,14 @@
         </div>
 
         <article class="pharmacist-card" id="pharmacist">
-          <img class="pharmacist-photo" src="{{ asset($photo) }}" alt="Photograph of {{ $pharmacist }}" loading="lazy">
+          <img class="pharmacist-photo" src="{{ asset($photo) }}" alt="Photograph of registered pharmacist {{ $pharmacist }}" loading="lazy">
           <div class="pharmacist-info">
             <h2>{{ $pharmacist }}</h2>
             <p class="pharmacist-role">{{ $qualification }}</p>
-            <div class="pharmacist-reg">Reg. No. {{ $registration }}</div>
+            <div class="pharmacist-reg">UPSPC Reg. No.: {{ $registration }}</div>
+            @if(!empty($registration_valid_till))
+              <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-primary);font-weight:600;font-variant-numeric:tabular-nums;">Registration valid up to: {{ $registration_valid_till }}</p>
+            @endif
             <p>{{ $pharmacist_note }}</p>
           </div>
         </article>
@@ -1472,10 +1484,10 @@
 
         <aside class="qr-panel" id="counter">
           <h2>{{ $name }}</h2>
-          <p>Scan at the counter to view our licence, pharmacist, stock, and prices.</p>
+          <p>{{ $counter_qr_notice }}</p>
           <div id="qr" aria-label="QR code linking to {{ $website }}"></div>
           <p class="qr-url">{{ $website }}</p>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Print counter QR</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="window.print()">Print A4 counter notice</button>
         </aside>
       </div>
     </section>
