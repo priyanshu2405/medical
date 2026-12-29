@@ -1559,6 +1559,7 @@
             <li><a href="mailto:{{ $email }}">{{ $email }}</a></li>
             <li><a href="#prescription">Request medicines</a></li>
             <li><a href="#counter">Counter QR code</a></li>
+            <li><a href="{{ route('admin.login') }}">Owner login</a></li>
           </ul>
         </div>
       </div>
