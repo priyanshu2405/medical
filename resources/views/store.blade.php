@@ -1110,6 +1110,44 @@
       }
     }
 
+    /* Proposal watermark (only rendered when $proposal_watermark is true) */
+    .proposal-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260' viewBox='0 0 420 260'%3E%3Cg transform='translate(210 130) rotate(-26)'%3E%3Ctext x='0' y='-6' text-anchor='middle' font-family='system-ui, -apple-system, sans-serif' font-size='20' font-weight='700' fill='%230B4F3E' fill-opacity='0.11' letter-spacing='2'%3EDUMMY WEBSITE%3C/text%3E%3Ctext x='0' y='18' text-anchor='middle' font-family='system-ui, -apple-system, sans-serif' font-size='14' font-weight='600' fill='%230B4F3E' fill-opacity='0.10' letter-spacing='1.5'%3EFOR PROPOSAL ONLY%3C/text%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+
+    .proposal-badge {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      z-index: 95;
+      background: rgba(19, 32, 28, 0.92);
+      color: #FFFFFF;
+      font-size: 0.79rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.01em;
+    }
+
+    @media (max-width: 520px) {
+      .proposal-badge {
+        font-size: 0.72rem;
+        padding: 6px 12px;
+        max-width: calc(100vw - 24px);
+        white-space: normal;
+        text-align: center;
+      }
+    }
+
     @media print {
       body * { visibility: hidden; }
       #counter, #counter * { visibility: visible; }
@@ -1128,6 +1166,10 @@
   </style>
 </head>
 <body>
+  @if(!empty($proposal_watermark))
+    <div class="proposal-watermark" aria-hidden="true"></div>
+    <div class="proposal-badge" role="note">Dummy website for proposal only — sample data shown</div>
+  @endif
   <div class="utility-bar">
     <div class="wrap">
       <div class="utility-group">

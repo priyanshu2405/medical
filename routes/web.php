@@ -19,6 +19,9 @@ Route::get('/', function () {
         'tagline'      => 'Licensed Retail Chemist & Druggist',
         'website'      => 'https://medical-six-beta.vercel.app',
 
+        // Set true to display "Dummy website for proposal only" watermark (set false for live launch)
+        'proposal_watermark' => true,
+
         // Hero & store summary
         'hero_title'   => 'Genuine medicines, transparent prices, and a pharmacist you can speak with.',
         'hero_lead'    => 'Your neighbourhood licensed retail chemist & druggist in Gomti Nagar, Lucknow. Publicly viewable with no login required — verify our Form 20 & Form 21 drug licences, registered pharmacist details, and weekly medicine stock.',
